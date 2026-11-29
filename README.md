@@ -37,8 +37,7 @@ Projeto de automação em Python para ingestão, limpeza, análise de indicadore
 
 1. Clone o repositório:
 ```bash
-git clone [https://github.com/victorlssantos-dev/nome-do-repositorio.git](https://github.com/victorlssantos-dev/nome-do-repositorio.git)
-cd nome-do-repositorio
+git clone https://github.com/victorlssantos-dev/PipelineRelatoriosVendas.git
 ```
 
 2. Instale as dependências:
@@ -51,7 +50,6 @@ pip install pandas openpyxl
 python ingestao.py
 ```
 
-Ao final da execução, o resumo dos KPIs será exibido no terminal e o arquivo `relatorio_vendas.xlsx` será gerado na raiz do projeto.
 
 ## 👤 Autor
 
