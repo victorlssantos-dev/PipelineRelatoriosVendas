@@ -1,6 +1,4 @@
-from pathlib import Path
-print(Path.cwd())
-
+import openpyxl
 import pandas as pd
 def carregar_dados(arquivo) :
     df = pd.read_csv(arquivo)
@@ -77,3 +75,7 @@ def analise_vendas(df):
 
 relatorios = analise_vendas(df_limpa)
 print(relatorios["Resumo_Geral"])
+
+
+def exportar_excel(df, nome_arquivo, nome_aba):
+        df.to_excel(nome_arquivo, sheet_name=nome_aba, index=False)
