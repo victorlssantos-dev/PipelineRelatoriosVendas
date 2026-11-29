@@ -81,3 +81,7 @@ print(relatorios["Resumo_Geral"])
 def exportar_excel(df, nome_arquivo, nome_aba):
         df.to_excel(nome_arquivo, sheet_name=nome_aba, index=False)
 
+
+exportar_excel(relatorios["Vendas_Limpas"], "Relatorios.xlsx", "Vendas_Limpas")
+
+
