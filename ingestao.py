@@ -1,6 +1,4 @@
-from pathlib import Path
-print(Path.cwd())
-
+import openpyxl
 import pandas as pd
 def carregar_dados(arquivo) :
     df = pd.read_csv(arquivo)
@@ -47,6 +45,7 @@ def analise_vendas(df):
             faturamento_total=("faturamento", "sum"),
             ticket_medio=("faturamento", "mean"),
         )
+        .sort_values(by="faturamento_total", ascending=False)
     )
     por_produto["ticket_medio"] = por_produto["ticket_medio"].round(2)
 
@@ -77,3 +76,8 @@ def analise_vendas(df):
 
 relatorios = analise_vendas(df_limpa)
 print(relatorios["Resumo_Geral"])
+
+
+def exportar_excel(df, nome_arquivo, nome_aba):
+        df.to_excel(nome_arquivo, sheet_name=nome_aba, index=False)
+
