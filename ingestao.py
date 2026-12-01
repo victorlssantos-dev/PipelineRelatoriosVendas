@@ -1,11 +1,9 @@
-import openpyxl
 import pandas as pd
-def carregar_dados(arquivo) :
+
+
+def carregar_dados(arquivo):
     df = pd.read_csv(arquivo)
     return df
-
-df = carregar_dados("vendas_2026_1000_registros.csv")
-
 
 
 def limpar_dados(df):
@@ -13,17 +11,15 @@ def limpar_dados(df):
     df = df.drop_duplicates()
     df["cliente"] = df["cliente"].fillna("Não informado")
     df = df.dropna(subset=["quantidade", "preco_unitario"])
-    df["data"] = pd.to_datetime(df["data"], format="mixed",dayfirst=True)
+    df["data"] = pd.to_datetime(df["data"], format="mixed", dayfirst=True)
     df["quantidade"] = df["quantidade"].astype(int)
     df["preco_unitario"] = df["preco_unitario"].astype(float)
     return df
 
-df_limpa = limpar_dados(df)
-
 
 def analise_vendas(df):
     df = df.copy()
-    df["faturamento"] = df["quantidade"] * df["preco_unitario"]  # tudo minúsculo
+    df["faturamento"] = df["quantidade"] * df["preco_unitario"]
 
     # 1. Por categoria
     por_categoria = (
@@ -50,7 +46,6 @@ def analise_vendas(df):
     por_produto["ticket_medio"] = por_produto["ticket_medio"].round(2)
 
     # 3. Resumo geral (KPIs)
-
     resumo_geral = pd.DataFrame(
         {
             "Indicador": [
@@ -67,6 +62,7 @@ def analise_vendas(df):
             ],
         }
     )
+
     return {
         "Resumo_Geral": resumo_geral,
         "Por_Categoria": por_categoria,
@@ -74,14 +70,14 @@ def analise_vendas(df):
         "Vendas_Limpas": df,
     }
 
-relatorios = analise_vendas(df_limpa)
-print(relatorios["Resumo_Geral"])
-
 
 def exportar_excel(df, nome_arquivo, nome_aba):
-        df.to_excel(nome_arquivo, sheet_name=nome_aba, index=False)
+    df.to_excel(nome_arquivo, sheet_name=nome_aba, index=False)
 
 
+df = carregar_dados("vendas_2026_1000_registros.csv")
+df_limpa = limpar_dados(df)
+relatorios = analise_vendas(df_limpa)
+
+print(relatorios["Resumo_Geral"])
 exportar_excel(relatorios["Vendas_Limpas"], "Relatorios.xlsx", "Vendas_Limpas")
-
-
